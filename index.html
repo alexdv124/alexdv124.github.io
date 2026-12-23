@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Number theory with AI agents — alexdv124</title>
+<meta name="description" content="A month on Legendre’s conjecture, a detour through multiplication tables, and nine public Lean 4 projects. A personal account with an interactive table and proof index.">
+<link rel="canonical" href="https://alexdv124.github.io/">
+<meta property="og:title" content="Number theory with AI agents">
+<meta property="og:description" content="What came out of a failed attempt at Legendre’s conjecture. Explore the multiplication table and nine Lean 4 projects.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://alexdv124.github.io/">
+<meta property="og:image" content="https://alexdv124.github.io/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="mark.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/roman.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/italic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="paper.css">
+<script defer src="surface.js"></script>
+<script defer src="table.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#essay">Skip to the essay</a>
+<header class="shell">
+<a href="#top" class="by"><img src="mark.svg" alt="" width="38" height="38">alexdv124</a>
+<nav aria-label="Sections"><a href="#essay">Essay</a><a href="#explorer">Table explorer</a><a href="#proofs">Proof index</a><a class="gh" href="https://github.com/alexdv124"><svg width="17" height="17" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38l-.01-1.49c-2.23.48-2.7-1.08-2.7-1.08-.36-.92-.89-1.16-.89-1.16-.72-.5.06-.49.06-.49.8.05 1.22.83 1.22.83.71 1.22 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.22 2.2.82A7.67 7.67 0 0 1 8 3.74c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.74.54 1.5l-.01 2.3c0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>GitHub <span>↗</span></a></nav>
+</header>
+<main class="shell">
+<section class="hero" aria-labelledby="title">
+<div class="headline">
+<div class="over">Research notes <span> / </span> No. 01</div>
+<h1 id="title">Number theory<br><em>with AI agents</em></h1>
+<p>I wanted to see how far I could get with a MacBook, a $200-a-month ChatGPT subscription and a lot of stubbornness.</p>
+<a class="read" href="#essay">Read the essay <span>↓</span></a>
+</div>
+<figure class="plate">
+<canvas id="surface" role="img" width="1725" height="1215">A wireframe showing how frequently each product appears in a multiplication table.</canvas>
+<figcaption><span class="fig">Fig. 1</span> Multiplicity landscape
+<span class="pager"><button data-step="-1" aria-label="Previous table size">←</button><output id="size">N = 24</output><button data-step="1" aria-label="Next table size">→</button></span>
+</figcaption>
+</figure>
+</section>
+<article id="essay">
+<section class="chapter">
+<div class="margin"><div class="over">01 <span>/</span> The experiment</div></div>
+<div class="prose">
+<h2>A month on the wrong problem</h2>
+<p>I spent a month trying to prove Legendre’s conjecture. It says there’s a prime between the squares of any two consecutive positive integers. That’s the whole statement.</p>
+<p>I didn’t prove it.</p>
+<p>I did end up with Lean proofs of two conjectures from Kevin Ford’s lecture notes. Together with my earlier work on Zhi-Wei Sun’s conjectures and a few more detours, I now have <a href="#proofs">nine projects you can check for yourself</a>.</p>
+<figure class="sketch">
+<svg viewBox="0 0 208 226" role="img" aria-label="A five by five square inside a six by six square. The new L-shaped border has eleven cells.">
+<defs>
+<pattern id="squares" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M0 22V0H22" fill="none" stroke="#8397aa" stroke-width=".85"/></pattern>
+<pattern id="scribble" width="9" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(41)"><path d="M1 0L2.5 14M4 0L3 14" stroke="#224b98" opacity=".39" stroke-width=".95"/></pattern>
+</defs>
+<path d="M0 0H208V226H0Z" fill="url(#squares)"/>
+<g fill="none" stroke="#143b90" stroke-linecap="round" stroke-linejoin="round">
+<path d="M44 44 Q108 42 176 44L175 175Q112 177 44 176Z" stroke-width="1.7"/>
+<path d="M44 66Q91 65 155 66Q153 111 154 176L44 176Z" stroke-width="1.7" fill="url(#scribble)"/>
+<path d="M45 67L44 43 176 45 177 175 154 176" stroke-width=".7"/>
+<path d="M45 34L176 33 M46 30L45 39 M175 29L176 38M33 66L33 177M28 67L37 65M27 177L39 175"/>
+<g fill="#163d98" stroke="none">
+<circle cx="55" cy="54" r="2.7"/><circle cx="77" cy="54" r="2.5"/><circle cx="100" cy="56" r="2.3"/><circle cx="121" cy="55" r="2.6"/><circle cx="142" cy="54" r="2.3"/><circle cx="165" cy="54" r="2.8"/>
+<circle cx="165" cy="77" r="2.6"/><circle cx="166" cy="99" r="2.4"/><circle cx="164" cy="122" r="2.9"/><circle cx="165" cy="143" r="2.8"/><circle cx="164" cy="166" r="2.5"/>
+</g></g>
+<g font-family="Hand, cursive" font-size="22" fill="#143b90" text-anchor="middle"><text x="110" y="27">6</text><text x="18" y="129">5</text><text x="98" y="133" font-size="32">25</text><text x="108" y="209">36 − 25 = 11</text></g>
+</svg>
+<figcaption>Redrawn from my notebook.</figcaption>
+</figure>
+<p>At one point I was drawing squares on graph paper. Take a 5 × 5 square and add a row and a column to make it 6 × 6. You get eleven new cells in an L. The last one is 36 itself. Could the geometry of the other ten tell me anything about where the primes had to be?</p>
+<p>We’d find a pattern, derive some formulas, write code and run experiments. Eventually we’d hit a mathematical obstacle we’d already run into a week earlier. Except now it had a different name and considerably more complicated notation.</p>
+<p>I was getting pretty fed up. I kept asking ChatGPT the same question.</p>
+<blockquote>“Hang on, aren’t we going in circles again?”</blockquote>
+<p>So I started keeping a record on GitHub. When an approach failed I wanted the exact reason, preferably with a counterexample. I kept the ideas that still looked promising in a separate list.</p>
+<p>I’d ask one agent to develop an argument and another to try to break it. A third would look for someone who’d already done the same thing thirty years ago. You’d be surprised how often you need that third one.</p>
+<p>I used ChatGPT and Codex for most of the work. I’d also take arguments to Claude and Gemini and ask them to find holes.</p>
+<p>One problem with this setup was that even when an idea was dead, an agent would happily spend another hour proving a beautiful little lemma that got us absolutely nowhere. So I told the agents they could just come back empty-handed. If the idea failed, write down why and stop.</p>
+<p>Eventually I asked a different question. We’d spent a ridiculous amount of time and tokens on this. Could we use any of it to solve <em>some other problem?</em></p>
+<p>That’s how I ended up staring at a multiplication table.</p>
+</div>
+</section>
+<section class="chapter" id="explorer">
+<div class="margin"><div class="over">02 <span>/</span> The table</div></div>
+<div class="prose">
+<h2>How many times does 24 appear?</h2>
+<p>In a 10 × 10 table, 24 appears four times. You get it from 3 × 8 and 4 × 6, and then again with the factors reversed. Make the table a little bigger and another pair turns up. How big does it have to get?</p>
+</div>
+<figure class="lab" aria-label="Interactive multiplication table">
+<div class="board"><div id="matrix" role="grid" aria-label="Choose any product"></div></div>
+<div class="controls">
+<div class="sizeLine"><label class="over" for="range">Table size</label><output id="dimension" for="range">10 × 10</output></div>
+<input type="range" id="range" min="5" max="16" value="10">
+<div class="modes" role="group" aria-label="Highlight cells"><button id="one" aria-pressed="true">One product</button><button id="odd" aria-pressed="false">Odd counts</button></div>
+<div aria-live="polite" aria-atomic="true"><h3 id="tally"></h3><p id="pairs"></p></div>
+<p class="prompt" id="hint">Pick a cell to find every copy of its value. Try growing the table to 12 × 12.</p>
+<button id="reset">↺ Reset example</button>
+</div>
+<figcaption><span class="fig">Fig. 2</span> Exact counts, with both orders of each factor pair.</figcaption>
+</figure>
+<noscript>JavaScript enables the interactive figures. At size 12, the two new cells for 24 are 2 × 12 and 12 × 2.</noscript>
+<div class="prose">
+<p>Now try <em>Odd counts</em>. How many different numbers appear an odd number of times in an <i>N</i> × <i>N</i> table?</p>
+<p>Exactly <i>N</i>. Fold the table along the diagonal. Every cell off the diagonal has a partner with the same value. The <i>N</i> cells on the fold are all different squares, each contributing one unpaired copy. A square can have plenty of other copies. They come in pairs.</p>
+<p>Here’s the bit I still find hard to get my head around.</p>
+<blockquote>In every sufficiently large table, more distinct numbers appear exactly 1,000 times than appear an odd number of times altogether.</blockquote>
+<p>And you can replace 1,000 with any fixed positive even number. You have to pick the number first. How large the table needs to be can depend on your choice.</p>
+<p>This is a consequence of the proof of <a href="https://github.com/alexdv124/ford-conjectures/blob/main/Ford824.lean#L20267">the even multiplicity bound</a>. For any fixed positive integer <i>r</i>, the fraction of distinct products occurring exactly 2<i>r</i> times stays above some positive constant once the table is large enough. Meanwhile, the <a href="https://github.com/alexdv124/ford-conjectures/blob/main/Ford824.lean#L20362">fraction with odd counts</a> tends to zero. Eventually the first fraction wins.</p>
+<p>The blue surface at the top of this page shows these repetitions. At each cell (<i>a</i>, <i>b</i>) I counted the occurrences of <i>ab</i> in the whole table. I smoothed the heights and rescaled each drawing to make the ridges visible. The interactive table keeps the exact counts. Neither picture tells you where the 1,000-copy result kicks in.</p>
+</div>
+</section>
+<section class="chapter" id="lean">
+<div class="margin"><div class="over">03 <span>/</span> Verification</div></div>
+<div class="prose">
+<h2>What I asked Lean to check</h2>
+<p>The multiplication table led me to two questions in <a href="https://ford126.web.illinois.edu/lectnotes_2025.pdf#page=107">Kevin Ford’s lecture notes</a>. Conjecture 8.23 is about counting divisors in an interval. Conjecture 8.24 asks about products appearing exactly twice. Both proofs are in Lean 4.</p>
+<p>After reading enough beautifully written arguments with a fatal mistake halfway through, I wanted a way of checking every step. Here’s the exact passage where the general result gives the case Ford asked about.</p>
+<div class="listing">
+<div class="fileline"><a href="https://github.com/alexdv124/ford-conjectures/blob/main/Ford824.lean#L20276">Ford824.lean ↗</a><span>Lean 4</span></div>
+<pre tabindex="0"><code><b>theorem</b> twice_fraction :
+    ∃ ρ : ℝ, 0 &lt; ρ ∧ ∀ᶠ N : ℕ in atTop,
+      ρ*(products N).card ≤ ((twice N).card:ℝ) := <b>by</b>
+  exact even_fraction (r:=1) one_pos</code></pre>
+<div class="fileline"><a href="https://github.com/alexdv124/ford-conjectures/blob/main/ford824-check.txt">Recorded output (excerpt) ↗</a></div>
+<pre tabindex="0"><code>'Window.FordTable.twice_fraction' depends on axioms:
+[propext, Classical.choice, Quot.sound]
+
+Replaying Ford824
+accepted Ford824 (2974 declarations)
+
+Exit code 0</code></pre>
+</div>
+<p>That last line of the proof just sets <i>r</i> to 1. Getting to the point where you can write that line takes most of the file.</p>
+<p>Lean’s kernel checks that the proof establishes the formal statement. The three names in the output are standard Lean axioms. There are two things I’d particularly like other people to check. Did we translate the original questions correctly? And what have we missed in the literature?</p>
+<h3>Then we added one</h3>
+<p>Take a short stretch of consecutive integers just above <i>N</i>. Multiply every pair and add one. How many different primes do you get?</p>
+<p>For an interval of length ⌊<i>N</i> / (log <i>N</i>)³⌋, the <a href="https://github.com/alexdv124/shifted-primes-in-squares">shifted primes project</a> gives an asymptotic formula for that count. I asked Codex to put the proof into a single file for the very scientific reason that I wanted to see how ridiculous it had gotten.</p>
+<p><a href="https://github.com/alexdv124/shifted-primes-in-squares/blob/main/square-three-all-check.txt">45,666 lines.</a></p>
+<p>The models ran in the cloud. Lean ran on my MacBook.</p>
+<details><summary>Run the Ford verification yourself</summary>
+<p>With Git and <a href="https://github.com/leanprover/elan">elan</a> installed, run these commands on macOS, Linux or WSL. The script downloads pinned dependencies and checks the two files separately. Allow time and disk space for mathlib.</p>
+<div class="listing"><div class="fileline"><a href="https://github.com/alexdv124/ford-conjectures/blob/main/verify.sh">Read verify.sh ↗</a><button id="copy">Copy commands</button></div>
+<pre tabindex="0" id="commands">git clone https://github.com/alexdv124/ford-conjectures.git
+cd ford-conjectures
+sh verify.sh</pre></div>
+</details>
+</div>
+</section>
+<section id="proofs" class="chapter">
+<div class="margin"><div class="over">04 <span>/</span> Proof index</div></div>
+<div class="prose"><h2>Nine public projects</h2>
+<p>Each title opens a repository with the statements, Lean sources and verification instructions. The work on Zhi-Wei Sun’s conjectures predates the month I spent on Legendre.</p></div>
+<ol class="index">
+<li><a href="https://github.com/alexdv124/ford-conjectures">Ford’s conjectures 8.23 and 8.24</a><p>Exact divisor counts in (<i>y</i>, 2<i>y</i>] and a positive fraction of distinct products for every fixed even multiplicity.</p></li>
+<li><a href="https://github.com/alexdv124/sun_conjectures">Five conjectures of Zhi-Wei Sun</a><p>Proofs of 2.7(i) and 2.14(ii) on prime counts. Counterexamples to 2.1, 2.4(ii) and 2.9 on sums of powers of primes, primitive roots and prime triples.</p></li>
+<li><a href="https://github.com/alexdv124/shifted-primes-in-squares">Shifted primes</a><p>Counting distinct primes of the form <i>ab</i> + 1 when both factors lie in the same short interval.</p></li>
+<li><a href="https://github.com/alexdv124/joint-divisor-profiles">Joint divisor profiles</a><p>Which combinations of divisor counts occur frequently in overlapping intervals?</p></li>
+<li><a href="https://github.com/alexdv124/multiplication-table-windows">Between consecutive squares</a><p>Two-sided bounds for the number of distinct products in every window (<i>k</i>², (<i>k</i> + 1)²] in the table.</p></li>
+<li><a href="https://github.com/alexdv124/multiplication-table-edge">The edge of the table</a><p>The first correction to the density ratio near the largest product has coefficient 3/π².</p></li>
+<li><a href="https://github.com/alexdv124/multiplication-table-first-two">The first two appearances</a><p>How often the first two factor pairs of a product satisfy a prescribed relation as the table grows.</p></li>
+<li><a href="https://github.com/alexdv124/multiplication-table-chains">Doubling chains</a><p>Arbitrarily long interlaced doubling sequences in the table sizes at which new factor pairs appear.</p></li>
+<li><a href="https://github.com/alexdv124/multiplication-table-gaps">Large gaps</a><p>After any prescribed appearance, the jump to the next one can be arbitrarily large even as a ratio.</p></li>
+</ol>
+<div class="prose after">
+<h2>What did I actually do?</h2>
+<p>I picked problems, drew pictures, questioned results and decided which ideas to keep chasing. Sometimes my biggest contribution was remembering that we’d already tried something.</p>
+<p>The agents did a tremendous amount of the mathematics, literature search, programming and formalization. There are parts of these proofs I couldn’t have written myself. I also had help turning my Russian notes into English.</p>
+<p>I keep wondering how many questions are sitting in someone’s lecture notes because nobody has had the time to follow up. If you know an earlier proof, spot a mismatch in a statement or have a better way to keep agents from going in circles, <a href="https://github.com/alexdv124/alexdv124.github.io/issues">leave me a note on GitHub</a>.</p>
+<p><em>And yes, I still want to prove Legendre’s conjecture.</em></p>
+</div>
+</section>
+</article>
+</main>
+<footer class="shell"><a href="https://github.com/alexdv124">alexdv124 ↗</a><a href="#top">Back to top ↑</a></footer>
+</body></html>
